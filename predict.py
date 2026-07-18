@@ -46,8 +46,8 @@ def load_and_predict(input_folder, model_path, output_folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("input_folder", type=Path, required=True)
-    parser.add_argument("output_folder", type=Path, required=True)
+    parser.add_argument("input_folder", type=Path)
+    parser.add_argument("output_folder", type=Path)
     parser.add_argument("--model", type=Path)
 
     args = parser.parse_args()
