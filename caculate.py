@@ -1,9 +1,10 @@
+import argparse
 import os
 import cv2  # Used to load images
 import numpy as np
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
-
+from pathlib import Path
 
 def calculate_metrics(img1, img2):
     # Convert the image to a floating-point type.
@@ -55,9 +56,23 @@ def compare_images(original_images_folder, predicted_images_folder):
     print(f"Average SSIM: {avg_ssim:.4f}")
 
 
-# Set the image folder path
-original_images_folder = 'G:/download/KAIR-master/original_images'
-predicted_images_folder = 'G:/download/KAIR-master/predicted_images'
 
-# Comparison Images
-compare_images(original_images_folder, predicted_images_folder)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("original_images_folder", type=Path, required=True)
+    parser.add_argument("predicted_images_folder", type=Path, required=True)
+
+    args = parser.parse_args()
+
+    # Set the image folder path
+    original_images_folder = args.original_images_folder
+    predicted_images_folder = args.predicted_images_folder
+
+    # Comparison Images
+    compare_images(original_images_folder, predicted_images_folder)
+
+    return 0
+
+
+if __name__ == '__main__':
+    exit(main())
