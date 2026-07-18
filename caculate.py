@@ -2,6 +2,7 @@ import argparse
 import os
 import cv2  # Used to load images
 import numpy as np
+import sys
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
 from pathlib import Path
@@ -59,8 +60,8 @@ def compare_images(original_images_folder, predicted_images_folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("original_images_folder", type=Path, required=True)
-    parser.add_argument("predicted_images_folder", type=Path, required=True)
+    parser.add_argument("original_images_folder", type=Path)
+    parser.add_argument("predicted_images_folder", type=Path)
 
     args = parser.parse_args()
 
@@ -75,4 +76,4 @@ def main():
 
 
 if __name__ == '__main__':
-    exit(main())
+    sys.exit(main())
