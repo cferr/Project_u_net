@@ -2,6 +2,7 @@ import os
 import cv2
 import numpy as np
 import tensorflow as tf
+import sys
 from tensorflow.keras.models import load_model
 
 import argparse
@@ -41,7 +42,7 @@ def load_and_predict(input_folder, model_path, output_folder):
             output_path = os.path.join(output_folder, filename.replace('.tif', '_denoised.tif'))
             cv2.imwrite(output_path, output_img)
 
-            print(f"处理完成，结果保存在 {output_path}")
+            print(f"Processing complete, results saved in {output_path}")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -62,4 +63,4 @@ def main():
 
 
 if __name__ == '__main__':
-    exit(main())
+    sys.exit(main())

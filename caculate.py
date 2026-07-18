@@ -2,6 +2,7 @@ import argparse
 import os
 import cv2  # Used to load images
 import numpy as np
+import sys
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
 from pathlib import Path
@@ -75,4 +76,4 @@ def main():
 
 
 if __name__ == '__main__':
-    exit(main())
+    sys.exit(main())
