@@ -1,19 +1,20 @@
+import argparse
 import os
-import cv2  # 用于加载图像
+import cv2  # Used to load images
 import numpy as np
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
-
+from pathlib import Path
 
 def calculate_metrics(img1, img2):
-    # 将图像转换为浮点类型
+    # Convert the image to a floating-point type.
     img1 = img1.astype(np.float32)
     img2 = img2.astype(np.float32)
 
-    # 计算 PSNR
+    # Calculate PSNR
     psnr_value = psnr(img1, img2, data_range=img1.max() - img1.min())
 
-    # 计算 SSIM
+    # Calculate SSIM
     ssim_value, _ = ssim(img1, img2, full=True, data_range=img1.max() - img1.min())
 
     return psnr_value, ssim_value
@@ -26,20 +27,20 @@ def compare_images(original_images_folder, predicted_images_folder):
     psnr_values = []
     ssim_values = []
 
-    for i in range(10):  # 假设有10对图像
+    for i in range(10):  # Suppose there are 10 pairs of images
         original_img_path = os.path.join(original_images_folder, original_images[i])
         predicted_img_path = os.path.join(predicted_images_folder, predicted_images[i])
 
-        # 读取图像
+        # Reading images
         original_img = cv2.imread(original_img_path, cv2.IMREAD_GRAYSCALE)
         predicted_img = cv2.imread(predicted_img_path, cv2.IMREAD_GRAYSCALE)
 
-        # 确保图像大小一致
+        # Ensure image sizes are consistent
         if original_img.shape != predicted_img.shape:
             print(f"Error: Image shapes do not match for {original_images[i]} and {predicted_images[i]}")
             continue
 
-        # 计算PSNR和SSIM
+        # Calculate PSNR and SSIM
         psnr_value, ssim_value = calculate_metrics(original_img, predicted_img)
 
         psnr_values.append(psnr_value)
@@ -47,7 +48,7 @@ def compare_images(original_images_folder, predicted_images_folder):
 
         print(f"Image {i + 1} - PSNR: {psnr_value:.2f}, SSIM: {ssim_value:.4f}")
 
-    # 计算平均PSNR和SSIM
+    # Calculate the average PSNR and SSIM
     avg_psnr = np.mean(psnr_values)
     avg_ssim = np.mean(ssim_values)
 
@@ -55,9 +56,23 @@ def compare_images(original_images_folder, predicted_images_folder):
     print(f"Average SSIM: {avg_ssim:.4f}")
 
 
-# 设置图像文件夹路径
-original_images_folder = 'G:/download/KAIR-master/original_images'
-predicted_images_folder = 'G:/download/KAIR-master/predicted_images'
 
-# 比较图像
-compare_images(original_images_folder, predicted_images_folder)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("original_images_folder", type=Path, required=True)
+    parser.add_argument("predicted_images_folder", type=Path, required=True)
+
+    args = parser.parse_args()
+
+    # Set the image folder path
+    original_images_folder = args.original_images_folder
+    predicted_images_folder = args.predicted_images_folder
+
+    # Comparison Images
+    compare_images(original_images_folder, predicted_images_folder)
+
+    return 0
+
+
+if __name__ == '__main__':
+    exit(main())
