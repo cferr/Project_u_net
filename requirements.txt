@@ -1,5 +1,5 @@
-matplotlib==3.7.2
-numpy==1.23.5
-opencv_python==4.10.0.84
-tensorflow==2.13
-scikit-image
+matplotlib==3.11
+numpy==2.5.1
+opencv_python==5.0.0.93
+tensorflow==2.21
+scikit-image==0.26.0
