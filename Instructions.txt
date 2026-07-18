@@ -8,7 +8,7 @@ User Guide for FIB-SEM Image Denoising Code
   matplotlib==3.7.2
   numpy==1.23.5
   opencv_python==4.10.0.84
-  tensorflow==2.3.0
+  tensorflow==2.13
 
 Install dependencies:
     pip install -r dependence.txt
