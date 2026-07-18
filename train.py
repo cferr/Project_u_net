@@ -7,6 +7,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
+from pathlib import Path
+
 
 # 注意力机制
 def attention_block(x, g):
@@ -104,9 +106,9 @@ def load_images_from_directory(directory, img_height, img_width, color_mode='gra
 
 
 # 设置图像数据路径和相关参数
-noisy_dir = 'C:/Users/hugtm/Desktop/train_save2/train_save2'
-clean_dir = 'C:/Users/hugtm/Desktop/save2/save2'
-test_dir = 'C:/Users/hugtm/Desktop/X_test/X_test'
+noisy_dir = Path() / 'train_save2'
+clean_dir = Path() / 'save2'
+test_dir = Path() / 'X_test'
 img_height = 1300
 img_width = 2000
 input_shape = (img_height, img_width, 1)
