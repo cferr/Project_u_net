@@ -70,7 +70,7 @@ git clone https://github.com/cferr/Project_u_net.git
 cd Project_u_net
 
 python3.12 -m venv .venv
-source .venv/bin/activate
+source .venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
@@ -79,6 +79,10 @@ pip install -r requirements.txt
 In a terminal, go inside the `Project_u_net` directory; if this has not been done before (the command line prompt does not start with `(.venv)`):
 ```sh
 source .venv/bin/activate
+```
+or under Windows:
+```sh
+.venv\Scripts\activate
 ```
 
 Then run:
@@ -99,6 +103,10 @@ Create a series of images to clean in grayscale `.tif` format. Place all the ima
 In a terminal, go inside the `Project_u_net` directory; if this has not been done before (the command line prompt does not start with `(.venv)`):
 ```sh
 source .venv/bin/activate
+```
+or under Windows:
+```sh
+.venv\Scripts\activate
 ```
 
 Then run:
