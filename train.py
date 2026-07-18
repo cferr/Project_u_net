@@ -137,7 +137,7 @@ X_test_noisy = load_images_from_directory(test_dir, img_height, img_width, color
 denoised_images = model.predict(X_test_noisy)
 
 # 图像保存路径
-save_dir = '/'
+save_dir = Path () / 'save'
 if not os.path.exists(save_dir):
     os.makedirs(save_dir)
 
