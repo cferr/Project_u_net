@@ -4,6 +4,9 @@ import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import load_model
 
+import argparse
+from pathlib import Path
+
 # 自定义损失函数
 def custom_loss(y_true, y_pred):
     mse = tf.keras.losses.MeanSquaredError()(y_true, y_pred)
@@ -40,10 +43,23 @@ def load_and_predict(input_folder, model_path, output_folder):
 
             print(f"处理完成，结果保存在 {output_path}")
 
-if __name__ == '__main__':
-    input_folder = 'G:/FIBSEM数据集/3-2_FIB_10nm_tiff/'  # 输入图像文件夹
-    model_path = 'unet_model_best.h5'  # 模型文件路径
-    output_folder = 'G:/FIBSEM数据集/denosing_Unet_3-2/'  # 输出文件夹
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input_folder", type=Path, required=True)
+    parser.add_argument("output_folder", type=Path, required=True)
+    parser.add_argument("--model", type=Path)
+
+    args = parser.parse_args()
+
+    input_folder = args.input_folder  # 输入图像文件夹
+    model_path = args.model or Path() / 'unet_model_best.h5'  # 模型文件路径
+    output_folder = args.output_folder  # 输出文件夹
 
     # 调用预测函数
     load_and_predict(input_folder, model_path, output_folder)
+
+    return 0
+
+
+if __name__ == '__main__':
+    exit(main())
