@@ -60,8 +60,8 @@ def compare_images(original_images_folder, predicted_images_folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("original_images_folder", type=Path, required=True)
-    parser.add_argument("predicted_images_folder", type=Path, required=True)
+    parser.add_argument("original_images_folder", type=Path)
+    parser.add_argument("predicted_images_folder", type=Path)
 
     args = parser.parse_args()
 
