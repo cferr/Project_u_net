@@ -106,9 +106,9 @@ def load_images_from_directory(directory, img_height, img_width, color_mode='gra
 
 
 # Set the image data path and related parameters.
-noisy_dir = Path() / 'train_save2'
-clean_dir = Path() / 'save2'
-test_dir = Path() / 'X_test'
+noisy_dir = Path() / 'training_noisy_data'
+clean_dir = Path() / 'training_clean_data'
+test_dir = Path() / 'training_test_inputs'
 img_height = 1300
 img_width = 2000
 input_shape = (img_height, img_width, 1)
@@ -137,7 +137,7 @@ X_test_noisy = load_images_from_directory(test_dir, img_height, img_width, color
 denoised_images = model.predict(X_test_noisy)
 
 # Image save path
-save_dir = Path () / 'save'
+save_dir = Path () / 'training_test_results'
 if not os.path.exists(save_dir):
     os.makedirs(save_dir)
 
